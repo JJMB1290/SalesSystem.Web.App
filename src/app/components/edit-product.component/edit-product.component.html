@@ -1,0 +1,36 @@
+<h2 mat-dialog-title>Editar Producto</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Code</mat-label>
+    <input matInput [(ngModel)]="editedProduct.code">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Description</mat-label>
+    <input matInput [(ngModel)]="editedProduct.description">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Price</mat-label>
+    <input matInput type="number" [(ngModel)]="editedProduct.price">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Stock</mat-label>
+    <input matInput type="number" [(ngModel)]="editedProduct.stock">
+  </mat-form-field>
+
+  <input type="file" accept="image/*" (change)="onImageSelected($event)" />
+  @if(editedProduct.image){
+    <img  [src]="'data:image/png;base64,' + editedProduct.image" width="64" style="margin-top: 10px;">
+  }@else {
+    <img   width="64" style="margin-top: 10px;">
+  }
+  
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="save()">Guardar</button>
+</mat-dialog-actions>

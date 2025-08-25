@@ -1,0 +1,73 @@
+<h2>Products</h2>
+
+<!-- Formulario para agregar producto -->
+<div style="display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
+  <mat-form-field appearance="outline" style="flex: 1 1 150px;">
+    <mat-label>Código</mat-label>
+    <input matInput [(ngModel)]="newProduct.code" placeholder="Code">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="flex: 2 1 200px;">
+    <mat-label>Descripción</mat-label>
+    <input matInput [(ngModel)]="newProduct.description" placeholder="Description">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="flex: 1 1 100px;">
+    <mat-label>Precio</mat-label>
+    <input matInput type="number" [(ngModel)]="newProduct.price" placeholder="Price">
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" style="flex: 1 1 100px;">
+    <mat-label>Stock</mat-label>
+    <input matInput type="number" [(ngModel)]="newProduct.stock" placeholder="Stock">
+  </mat-form-field>
+
+ <input type="file" accept="image/*" (change)="onImageSelected($event)" />
+ 
+  @if(newProduct.image){
+    <img  [src]="'data:image/png;base64,' + newProduct.image" width="64" style="margin-top: 10px;">
+  }
+
+  <button mat-raised-button color="primary" (click)="createProduct()" [disabled]="loading">
+    Agregar
+  </button>
+</div>
+
+<!-- Spinner global -->
+@if(loading){
+  <mat-spinner  diameter="40" style="margin: 20px auto; display: block;"></mat-spinner>
+}
+
+
+<!-- Lista de productos -->
+<mat-card  class="mat-elevation-z4" style="margin-bottom: 15px; padding: 16px;" *ngIf="!loading">
+  @for (p of products; track p.productId) {
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <div>
+        <h3 style="margin: 0;">
+          <strong>{{ p.code }}</strong> - {{ p.description }}
+        </h3>
+        <p style="margin: 5px 0;">Precio: <b>${{ p.price }}</b> | Stock: {{ p.stock }}</p>
+          @if(p.image != null || p.image != undefined){
+            <img  [src]="getImageSrc(p.image)" width="64" style="margin-top: 10px;">
+          }@else {
+            <img   width="64" style="margin-top: 10px;">
+          }
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 5px;">
+        <button mat-button color="accent" (click)="editProduct(p)" [disabled]="loading">Editar</button>
+        <button mat-button color="warn" (click)="deleteProduct(p.productId)" [disabled]="loading">Borrar</button>
+      </div>
+    </div>
+  }
+  
+</mat-card>
+
+<!-- Mensaje si no hay productos -->
+ @if(!loading && products.length ===0){
+  <mat-card class="mat-elevation-z2" style="text-align: center; padding: 20px;">
+    No hay productos disponibles
+  </mat-card>
+ }
+

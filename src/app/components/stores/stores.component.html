@@ -1,0 +1,44 @@
+<h2>Stores</h2>
+
+<mat-card>
+  <mat-card-content>
+    <form class="store-form" (ngSubmit)="createStore()">
+      <mat-form-field appearance="fill">
+        <mat-label>Branch</mat-label>
+        <input matInput placeholder="Branch" [(ngModel)]="newStore.branchName" name="Nombre" required>
+      </mat-form-field>
+
+      <mat-form-field appearance="fill">
+        <mat-label>Address</mat-label>
+        <input matInput placeholder="Address" [(ngModel)]="newStore.address" name="Dirección" required>
+      </mat-form-field>
+
+      <button mat-raised-button color="primary" type="submit">Add Store</button>
+    </form>
+  </mat-card-content>
+</mat-card>
+
+@if (!loading) {
+  <mat-card class="store-table">
+  @for (s of stores; track s.storeId) {
+    <div style="display: flex; align-items: center; justify-content: space-between;">
+      <div>
+        <h3 style="margin: 0;">
+          <strong>{{ s.branchName}}</strong> - {{ s.address }}
+        </h3>
+      </div>
+     <div style="display: flex; flex-direction: column; gap: 5px;">
+      <button mat-button color="accent" (click)="editStore(s)" [disabled]="loading">Editar</button>
+      <button mat-button color="warn" (click)="deleteStore(s.storeId)" [disabled]="loading">Borrar</button>
+    </div>
+    </div>
+  }
+</mat-card>
+}@else {
+  <mat-card>
+    <mat-card-content>
+      <b>No hay datos para mostrar</b>
+    </mat-card-content>
+  </mat-card>
+}
+

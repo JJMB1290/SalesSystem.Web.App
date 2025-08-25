@@ -1,0 +1,20 @@
+<h2 mat-dialog-title>Editar Tienda</h2>
+
+<mat-dialog-content>
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Nombre</mat-label>
+    <input matInput [(ngModel)]="editedStore.branchName">
+  </mat-form-field>
+
+  <mat-form-field appearance="fill" style="width: 100%;">
+    <mat-label>Dirección</mat-label>
+    <input matInput [(ngModel)]="editedStore.address">
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="cancel()">Cancelar</button>
+  <mat-icon>cancel</mat-icon>
+  <button mat-raised-button color="primary" (click)="save()">Guardar</button>
+  <mat-icon>save</mat-icon>
+</mat-dialog-actions>
